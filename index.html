@@ -1,10 +1,10 @@
-
+HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박은경 | 지웰센트럴부동산 공인중개사사무소</title>
+  <title>박은경 실장 | 지웰센트럴부동산 공인중개사사무소</title>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -19,7 +19,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 14px 40px;
+      padding: 18px 14px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--ink);
@@ -28,229 +28,275 @@
     .profile-card {
       background: var(--tint);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 26px 20px;
+      border-radius: 22px;
+      padding: 20px 18px;
       text-align: center;
     }
-    .role { font-size: 13px; color: #46638f; font-weight: 600; }
-    h1 { margin: 6px 0 18px; font-size: 30px; letter-spacing: 0.04em; }
-    .info-row { font-size: 15px; margin: 6px 0; }
-    .info-row span { color: #46638f; font-weight: 600; margin-right: 6px; }
-    .address { margin-top: 12px; font-size: 13px; line-height: 1.5; color: #46638f; }
+    .card-banner {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .card-banner img { display: block; width: 100%; height: auto; }
+    .office { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .name { font-size: 24px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .contact-lines { font-size: 14px; line-height: 1.6; color: var(--ink); margin-bottom: 8px; }
+    .addr { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
     .pill-btn {
-      margin-top: 18px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
       background: var(--accent);
       color: #fff;
       border: 0;
       border-radius: 999px;
       padding: 12px 22px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn {
-      width: 100%;
+    .btn-full {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 15px 16px;
+      gap: 6px;
+      padding: 14px;
       border-radius: 14px;
+      text-decoration: none;
       font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
+      font-weight: 800;
       border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-kakao { background: var(--kakao); color: #191919; border-color: #f0d800; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .tile {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 8px;
-      text-align: center;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .link-card {
-      width: 100%;
-      text-align: left;
+    .btn-call { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-kakao { background: var(--kakao); color: #191919; border-color: #f2d900; }
+    .btn-sms { background: #fff; color: var(--ink); }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .mini-btn {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      padding: 12px 6px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .accordion {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .acc-head {
+      width: 100%;
+      background: var(--card);
+      border: 0;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
       cursor: pointer;
       color: var(--ink);
     }
-    .link-title { font-size: 15px; font-weight: 700; }
-    .link-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .panel {
+    .acc-title { font-size: 15.5px; font-weight: 800; color: #0f3a8f; margin-bottom: 3px; }
+    .acc-sub { font-size: 12.5px; color: var(--muted); }
+    .acc-arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+    .accordion.open .acc-arrow { transform: rotate(90deg); }
+    .acc-body {
       display: none;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.5;
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--line);
     }
-    .panel.open { display: block; }
+    .accordion.open .acc-body { display: block; }
     .trade-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line);
     }
-    .trade-item:last-child { border-bottom: 0; }
+    .trade-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .apt-name { font-size: 14px; font-weight: 700; }
+    .apt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .apt-price { font-size: 14px; font-weight: 800; color: #1546b8; white-space: nowrap; }
     .news-item {
       display: block;
-      padding: 9px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--line);
-      color: var(--ink);
       text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 600;
     }
-    .news-item:last-child { border-bottom: 0; }
-    .meta { color: var(--muted); font-size: 12px; }
+    .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .empty { font-size: 13px; color: var(--muted); text-align: center; padding: 16px 0; line-height: 1.5; }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <div class="wrap">
     <section class="profile-card">
-      <div class="role">지웰센트럴부동산 공인중개사사무소</div>
-      <h1>박은경</h1>
-      <div class="info-row"><span>휴대폰</span><strong>010-0000-0000</strong></div>
-      <div class="info-row"><span>사무실</span><strong>043-000-0000</strong></div>
-      <div class="address">
-        충북 청주시 흥덕구 테크노폴리스 일대<br />
-        (상세 주소 및 등록번호 기재)
+      <div class="card-banner">
+        <img src="card-img.jpg" alt="지웰센트럴부동산 박은경 실장 명함" onerror="this.parentElement.style.display='none'" />
       </div>
-      <button class="pill-btn" type="button" onclick="togglePanel('tradePanel')">↻ 눌러서 오늘의 실거래가 보기</button>
+      <div class="office">지웰센트럴부동산 공인중개사사무소</div>
+      <h1 class="name">박은경</h1>
+      <div class="contact-lines">
+        휴대폰 <b>010-9615-2610</b><br />
+        사무실 <b>043-272-8946</b>
+      </div>
+      <div class="addr">
+        충북 청주시 흥덕구 송화로 229 테크노지웰푸르지오 상가동 106호<br />
+        등록번호 43113-2024-00094
+      </div>
+      <button type="button" class="pill-btn" onclick="openAndScroll('trade-acc')">↻ 눌러서 오늘의 실거래가 보기</button>
     </section>
 
-    <a class="btn btn-primary" href="tel:01000000000">📞 전화 상담하기</a>
-    <a class="btn btn-kakao" href="https://open.kakao.com" target="_blank" rel="noopener">💬 카카오톡 상담하기</a>
-    <a class="btn" href="sms:01000000000?body=%EC%B2%AD%EC%A3%BC%20%ED%85%8C%ED%81%AC%EB%85%B8%ED%8F%B4%EB%A6%AC%EC%8A%A4%20%EB%A7%A4%EB%AC%BC%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">✉️ 문자 보내기</a>
+    <a class="btn-full btn-call" href="tel:010-9615-2610">📞 전화 상담하기</a>
+    <a class="btn-full btn-kakao" href="https://open.kakao.com/o/여기에카카오링크입력" target="_blank" rel="noopener">💬 카카오톡 상담하기</a>
+    <a class="btn-full btn-sms" href="sms:010-9615-2610">✉️ 문자 보내기</a>
 
-    <div class="grid-3">
-      <a class="tile" href="https://map.naver.com" target="_blank" rel="noopener">📍 찾아오는 길</a>
-      <button class="tile" type="button" onclick="downloadVCard()">👤 연락처 저장</button>
-      <button class="tile" type="button" onclick="shareCard()">🔗 명함 보내기</button>
+    <div class="mini-grid">
+      <a class="mini-btn" href="https://map.naver.com/p/search/충북%20청주시%20흥덕구%20송화로%20229" target="_blank" rel="noopener">📍 찾아오는 길</a>
+      <button type="button" class="mini-btn" onclick="downloadVcf()">👤 연락처 저장</button>
+      <button type="button" class="mini-btn" onclick="shareCard()">🔗 명함 보내기</button>
     </div>
 
-    <button class="link-card" type="button" onclick="togglePanel('tradePanel')">
-      <div>
-        <div class="link-title">청주 흥덕구 아파트 실거래가</div>
-        <div class="link-sub" id="tradeMeta">데이터 불러오는 중...</div>
+    <section class="accordion" id="trade-acc">
+      <button type="button" class="acc-head" onclick="toggleAcc('trade-acc')">
+        <div>
+          <div class="acc-title">청주 흥덕구 아파트 실거래가</div>
+          <div class="acc-sub" id="trade-sub">불러오는 중...</div>
+        </div>
+        <span class="acc-arrow">›</span>
+      </button>
+      <div class="acc-body" id="trade-list">
+        <div class="empty">불러오는 중입니다...</div>
       </div>
-      <span>&gt;</span>
-    </button>
-    <div id="tradePanel" class="panel">불러오는 중...</div>
+    </section>
 
-    <button class="link-card" type="button" onclick="togglePanel('newsPanel')">
-      <div>
-        <div class="link-title">청주 부동산 뉴스</div>
-        <div class="link-sub" id="newsMeta">데이터 불러오는 중...</div>
+    <section class="accordion" id="news-acc">
+      <button type="button" class="acc-head" onclick="toggleAcc('news-acc')">
+        <div>
+          <div class="acc-title">청주 부동산 뉴스</div>
+          <div class="acc-sub" id="news-sub">불러오는 중...</div>
+        </div>
+        <span class="acc-arrow">›</span>
+      </button>
+      <div class="acc-body" id="news-list">
+        <div class="empty">불러오는 중입니다...</div>
       </div>
-      <span>&gt;</span>
-    </button>
-    <div id="newsPanel" class="panel">불러오는 중...</div>
-  </main>
+    </section>
+  </div>
 
   <script>
-    function togglePanel(id) {
+    function toggleAcc(id) {
       document.getElementById(id).classList.toggle("open");
     }
 
-    async function loadData() {
-      try {
-        const res = await fetch("./data.json?t=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        document.getElementById("tradeMeta").textContent =
-          `최근 거래 ${data.count}건 · ${data.updated_at} 갱신`;
-        document.getElementById("tradePanel").innerHTML = data.items.length
-          ? data.items.map(item => `
-              <div class="trade-item">
-                <div>
-                  <strong>${item.apt}</strong>
-                  <div class="meta">${item.dong} · ${item.area}㎡ · ${item.floor}층 · ${item.date}</div>
-                </div>
-                <strong>${item.price}만원</strong>
-              </div>
-            `).join("")
-          : "표시할 최근 거래 내역이 없습니다.";
-      } catch {
-        document.getElementById("tradeMeta").textContent = "자동 갱신 대기 중 (첫 실행 전)";
-        document.getElementById("tradePanel").textContent = "아직 data.json이 생성되지 않았습니다.";
-      }
-
-      try {
-        const res = await fetch("./news.json?t=" + Date.now());
-        if (!res.ok) throw new Error();
-        const news = await res.json();
-        document.getElementById("newsMeta").textContent =
-          `최신 소식 ${news.items.length}건 · ${news.updated_at} 갱신`;
-        document.getElementById("newsPanel").innerHTML = news.items.length
-          ? news.items.map(n => `
-              <a class="news-item" href="${n.link}" target="_blank" rel="noopener">
-                <div><strong>${n.title}</strong></div>
-                <div class="meta">${n.pubDate}</div>
-              </a>
-            `).join("")
-          : "최신 뉴스가 없습니다.";
-      } catch {
-        document.getElementById("newsMeta").textContent = "자동 갱신 대기 중 (첫 실행 전)";
-        document.getElementById("newsPanel").textContent = "아직 news.json이 생성되지 않았습니다.";
-      }
+    function openAndScroll(id) {
+      const el = document.getElementById(id);
+      el.classList.add("open");
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function downloadVCard() {
-      const vcard = [
+    function formatPrice(raw) {
+      if (!raw) return "";
+      const num = parseInt(String(raw).replace(/[^0-9]/g, ""), 10);
+      if (isNaN(num)) return raw;
+      const eok = Math.floor(num / 10000);
+      const man = num % 10000;
+      if (eok > 0 && man > 0) return `${eok}억 ${man.toLocaleString()}만`;
+      if (eok > 0) return `${eok}억`;
+      return `${man.toLocaleString()}만`;
+    }
+
+    function downloadVcf() {
+      const vcf = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "N:박;은경;;;",
-        "FN:박은경 공인중개사",
+        "FN:박은경 실장 (지웰센트럴부동산)",
         "ORG:지웰센트럴부동산 공인중개사사무소",
-        "TEL;TYPE=CELL:010-0000-0000",
-        "TEL;TYPE=WORK:043-000-0000",
+        "TEL;TYPE=CELL:010-9615-2610",
+        "TEL;TYPE=WORK:043-272-8946",
+        "EMAIL:ek2610@naver.com",
+        "ADR;TYPE=WORK:;;송화로 229 테크노지웰푸르지오 상가동 106호;청주시 흥덕구;충북;;KR",
         "END:VCARD"
       ].join("\n");
-      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
       a.download = "박은경_지웰센트럴부동산.vcf";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     async function shareCard() {
-      const shareData = {
-        title: "박은경 | 지웰센트럴부동산 공인중개사사무소",
-        text: "청주 흥덕구·테크노폴리스 아파트 실거래가 및 상담 명함",
-        url: window.location.href
-      };
+      const url = location.href;
       if (navigator.share) {
-        try { await navigator.share(shareData); return; } catch (_) {}
+        try { await navigator.share({ title: "박은경 실장 | 지웰센트럴부동산", url }); return; } catch (e) {}
       }
-      await navigator.clipboard.writeText(window.location.href);
-      alert("명함 링크를 복사했습니다.");
+      await navigator.clipboard.writeText(url);
+      alert("명함 주소가 복사되었습니다!");
     }
 
-    loadData();
+    async function loadTrades() {
+      const sub = document.getElementById("trade-sub");
+      const box = document.getElementById("trade-list");
+      try {
+        const res = await fetch("data.json?v=" + Date.now());
+        const data = await res.json();
+        const items = data.items || [];
+        sub.textContent = `최근 거래 ${items.length}건 · ${data.updated_at || ""} 갱신`;
+        if (!items.length) {
+          box.innerHTML = '<div class="empty">아직 수집된 실거래가 내역이 0건입니다.<br/>GitHub Secrets의 MOLIT_API_KEY(Decoding 인증키) 또는<br/>data.json 파일 내용을 확인해 주세요.</div>';
+          return;
+        }
+        box.innerHTML = items.slice(0, 20).map(it => `
+          <div class="trade-item">
+            <div>
+              <div class="apt-name">${it.apt || ""}</div>
+              <div class="apt-sub">${it.dong || ""} · ${it.area || ""}㎡ · ${it.floor || ""}층 · ${it.date || ""}</div>
+            </div>
+            <div class="apt-price">${formatPrice(it.price)}</div>
+          </div>
+        `).join("");
+      } catch (e) {
+        sub.textContent = "불러오기 실패";
+        box.innerHTML = '<div class="empty">data.json을 불러오지 못했습니다.</div>';
+      }
+    }
+
+    async function loadNews() {
+      const sub = document.getElementById("news-sub");
+      const box = document.getElementById("news-list");
+      try {
+        const res = await fetch("news.json?v=" + Date.now());
+        const data = await res.json();
+        const items = data.items || [];
+        sub.textContent = `최신 소식 ${items.length}건 · ${data.updated_at || ""} 갱신`;
+        if (!items.length) {
+          box.innerHTML = '<div class="empty">수집된 뉴스가 없습니다.</div>';
+          return;
+        }
+        box.innerHTML = items.slice(0, 10).map(it => `
+          <a class="news-item" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
+        `).join("");
+      } catch (e) {
+        sub.textContent = "불러오기 실패";
+        box.innerHTML = '<div class="empty">news.json을 불러오지 못했습니다.</div>';
+      }
+    }
+
+    loadTrades();
+    loadNews();
   </script>
 </body>
 </html>
