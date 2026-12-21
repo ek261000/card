@@ -1,7 +1,7 @@
-
 import datetime
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -12,12 +12,21 @@ NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 UPDATED_AT = NOW.strftime("%Y-%m-%d %H:%M")
 
 
-def fetch_trades():
-    items = []
-    if not API_KEY:
-        return items
+def fetch_url_with_retry(url, retries=3, timeout=45):
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep(3 * attempt)
+    raise last_err
 
-    ym = NOW.strftime("%Y%m")
+
+def fetch_trades_for_ym(ym):
+    items = []
     params = urllib.parse.urlencode({
         "serviceKey": API_KEY,
         "LAWD_CD": LAWD_CD,
@@ -27,28 +36,45 @@ def fetch_trades():
     })
     url = f"https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade?{params}"
 
-    try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            xml_data = resp.read()
-        root = ET.fromstring(xml_data)
-        for item in root.findall(".//item"):
-            def text(tag):
-                el = item.find(tag)
-                return el.text.strip() if el is not None and el.text else ""
+    xml_data = fetch_url_with_retry(url)
+    root = ET.fromstring(xml_data)
+    for item in root.findall(".//item"):
+        def text(tag):
+            el = item.find(tag)
+            return el.text.strip() if el is not None and el.text else ""
 
-            y, m, d = text("dealYear"), text("dealMonth").zfill(2), text("dealDay").zfill(2)
-            items.append({
-                "apt": text("aptNm"),
-                "dong": text("umdNm"),
-                "area": text("excluUseAr"),
-                "floor": text("floor"),
-                "price": text("dealAmount"),
-                "date": f"{y}.{m}.{d}",
-            })
-        items.sort(key=lambda x: x["date"], reverse=True)
-    except Exception as e:
-        print("실거래가 수집 오류:", e)
+        y = text("dealYear") or ym[:4]
+        m = (text("dealMonth") or ym[4:6]).zfill(2)
+        d = text("dealDay").zfill(2)
+        items.append({
+            "apt": text("aptNm"),
+            "dong": text("umdNm"),
+            "area": text("excluUseAr"),
+            "floor": text("floor"),
+            "price": text("dealAmount"),
+            "date": f"{y}.{m}.{d}",
+        })
     return items
+
+
+def fetch_trades():
+    if not API_KEY:
+        print("실거래가 수집 오류: MOLIT_API_KEY가 비어 있습니다.")
+        return []
+
+    this_ym = NOW.strftime("%Y%m")
+    first_of_month = NOW.replace(day=1)
+    prev_ym = (first_of_month - datetime.timedelta(days=1)).strftime("%Y%m")
+
+    combined = []
+    for ym in (this_ym, prev_ym):
+        try:
+            combined.extend(fetch_trades_for_ym(ym))
+        except Exception as e:
+            print(f"실거래가 수집 오류 ({ym}):", e)
+
+    combined.sort(key=lambda x: x["date"], reverse=True)
+    return combined
 
 
 def fetch_news():
@@ -56,8 +82,7 @@ def fetch_news():
     query = urllib.parse.quote("청주 흥덕구 부동산 OR 테크노폴리스 아파트")
     url = f"https://news.google.com/rss/search?q={query}&hl=ko&gl=KR&ceid=KR:ko"
     try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            xml_data = resp.read()
+        xml_data = fetch_url_with_retry(url, retries=2, timeout=30)
         root = ET.fromstring(xml_data)
         for item in root.findall(".//item")[:10]:
             title = item.findtext("title", "").strip()
@@ -95,4 +120,3 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
