@@ -6,38 +6,57 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-LAWD_CD = "43113"  # 청주시 흥덕구 법정동 코드
-API_KEY = os.environ.get("MOLIT_API_KEY", "").strip()
+LAWD_CD = "43113"  # 청주시 흥덕구
+RAW_KEY = os.environ.get("MOLIT_API_KEY", "").strip()
 NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 UPDATED_AT = NOW.strftime("%Y-%m-%d %H:%M")
 
 
-def fetch_url_with_retry(url, retries=3, timeout=45):
+def build_service_key(key: str) -> str:
+    # 이미 인코딩된 키(%가 포함된 경우)면 그대로 두고, 디코딩 키면 URL 인코딩
+    if "%" in key:
+        return key
+    return urllib.parse.quote(key, safe="")
+
+
+def fetch_url_with_retry(url: str, retries: int = 3, timeout: int = 60) -> bytes:
     last_err = None
+    headers = {"User-Agent": "Mozilla/5.0"}
     for attempt in range(1, retries + 1):
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as resp:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except Exception as e:
             last_err = e
+            print(f"재시도 {attempt}/{retries} 실패:", e)
             if attempt < retries:
-                time.sleep(3 * attempt)
+                time.sleep(4 * attempt)
     raise last_err
 
 
-def fetch_trades_for_ym(ym):
-    items = []
-    params = urllib.parse.urlencode({
-        "serviceKey": API_KEY,
+def fetch_trades_for_ym(ym: str):
+    service_key = build_service_key(RAW_KEY)
+    query = urllib.parse.urlencode({
         "LAWD_CD": LAWD_CD,
         "DEAL_YMD": ym,
         "numOfRows": 100,
         "pageNo": 1,
     })
-    url = f"https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade?{params}"
+    url = (
+        "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
+        f"?serviceKey={service_key}&{query}"
+    )
 
     xml_data = fetch_url_with_retry(url)
     root = ET.fromstring(xml_data)
+
+    result_code = root.findtext(".//resultCode", "").strip()
+    result_msg = root.findtext(".//resultMsg", "").strip()
+    if result_code and result_code not in ("00", "000"):
+        raise RuntimeError(f"API 응답 오류 [{result_code}]: {result_msg}")
+
+    items = []
     for item in root.findall(".//item"):
         def text(tag):
             el = item.find(tag)
@@ -58,7 +77,7 @@ def fetch_trades_for_ym(ym):
 
 
 def fetch_trades():
-    if not API_KEY:
+    if not RAW_KEY:
         print("실거래가 수집 오류: MOLIT_API_KEY가 비어 있습니다.")
         return []
 
@@ -69,7 +88,9 @@ def fetch_trades():
     combined = []
     for ym in (this_ym, prev_ym):
         try:
-            combined.extend(fetch_trades_for_ym(ym))
+            rows = fetch_trades_for_ym(ym)
+            print(f"{ym} 수집 건수: {len(rows)}")
+            combined.extend(rows)
         except Exception as e:
             print(f"실거래가 수집 오류 ({ym}):", e)
 
@@ -120,3 +141,4 @@ def main():
 
 
 if __name__ == "__main__":
+    main()
