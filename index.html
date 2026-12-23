@@ -467,14 +467,14 @@
         const data = await res.json();
         const allItems = data.items || [];
 
-        // 송절동·가경동·문암동·복대동·강서동·오송읍 우선 필터링
-        const targetDongs = ["송절", "가경", "문암", "복대", "강서", "오송"];
+    // 송절동·가경동·문암동·복대동·오송읍 우선 필터링 (강서 제외)
+        const targetDongs = ["송절", "가경", "문암", "복대", "오송"];
         const focusItems = allItems.filter(it =>
           targetDongs.some(d => (it.dong || "").includes(d))
         );
         const isFocus = focusItems.length > 0;
         const targetItems = isFocus ? focusItems : allItems;
-        const areaLabel = isFocus ? "송절·가경·복대·강서·오송" : "청주 흥덕구";
+        const areaLabel = isFocus ? "송절·가경·문암·복대·오송" : "청주 흥덕구";
 
         sub.textContent = `${areaLabel} 최근 거래 ${targetItems.length}건 · ${data.updated_at || ""} 갱신`;
 
