@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>박은경 실장 | 지웰센트럴부동산 공인중개사사무소</title>
+  <meta name="description" content="청주테크노폴리스 아파트·오피스텔·상가 상담 및 실시간 실거래가 안내" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ek261000.github.io/card/" />
+  <meta property="og:title" content="박은경 실장 | 지웰센트럴부동산 공인중개사사무소" />
+  <meta property="og:description" content="청주테크노폴리스 아파트·오피스텔·상가 상담 및 실시간 실거래가 안내" />
+  <meta property="og:image" content="https://ek261000.github.io/card/card-img.jpg" />
   <style>
     :root {
       --bg: #f3f6fb;
@@ -25,44 +31,84 @@
     }
     .wrap { max-width: 460px; margin: 0 auto; display: grid; gap: 12px; }
 
-    /* 명함 위 다크 톤 LIVE 요약 배너 */
+    /* 3D 플립 카드 영역 */
+    .flip-scene {
+      perspective: 1200px;
+      width: 100%;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .flip-front {
+      background: var(--tint);
+      border: 1px solid var(--line);
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      background: #1a1510;
+      color: #f6e7c8;
+      border: 1px solid #3a3022;
+      padding: 20px 18px;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    /* 앞면 LIVE 배너 */
     .live-banner {
       background: #1a1510;
       color: #f6e7c8;
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       text-align: left;
       margin-bottom: 12px;
+      cursor: pointer;
     }
     .live-top {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .live-badge {
       background: #3a2323;
       color: #ff7a90;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
     }
     .live-date { color: #e6c687; }
     .live-main {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .live-arrow { color: #ff6b81; font-size: 24px; line-height: 1; }
-    .live-count { color: #ffffff; font-size: 30px; font-weight: 800; line-height: 1; }
-    .live-sub { color: #d9b878; font-size: 13.5px; font-weight: 600; }
+    .live-arrow { color: #ff6b81; font-size: 22px; line-height: 1; }
+    .live-count { color: #ffffff; font-size: 28px; font-weight: 800; line-height: 1; }
+    .live-sub { color: #d9b878; font-size: 13px; font-weight: 600; }
     .live-bottom {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #d8ccb8;
       white-space: nowrap;
       overflow: hidden;
@@ -70,13 +116,79 @@
     }
     .live-tag { color: #ff7a90; font-weight: 700; margin-right: 6px; }
 
-    .profile-card {
-      background: var(--tint);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px 18px;
-      text-align: center;
+    /* 뒷면(오늘의 청주 흥덕·오송) 스타일 */
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
     }
+    .back-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f6e7c8;
+      margin: 0;
+    }
+    .back-date {
+      font-size: 12px;
+      color: #bfa97e;
+    }
+    .back-sec-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #c9b282;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+    .back-sec-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #3d3324;
+    }
+    .dark-trade-card {
+      background: #241e17;
+      border: 1px solid #352c20;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .dark-apt { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .dark-meta { font-size: 11.5px; color: #b9ab94; }
+    .dark-price { font-size: 16px; font-weight: 800; color: #fff; text-align: right; white-space: nowrap; }
+    .dark-diff { font-size: 11.5px; color: #ff7a90; font-weight: 700; text-align: right; margin-top: 2px; }
+    .dark-news-item {
+      display: block;
+      padding: 9px 0;
+      border-bottom: 1px solid #322a1e;
+      text-decoration: none;
+      color: #f4ece0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .dark-news-item:last-of-type { border-bottom: 0; }
+    .dark-news-meta { font-size: 11px; color: #9c8f7b; margin-top: 3px; font-weight: 400; }
+    .back-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: #2e261c;
+      color: #f6e7c8;
+      border: 1px solid #594830;
+      border-radius: 999px;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 앞면 기본 요소 */
     .card-banner {
       background: #fff;
       border-radius: 14px;
@@ -94,8 +206,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: var(--accent);
-      color: #fff;
+      background: #1a1510;
+      color: #f6e7c8;
       border: 0;
       border-radius: 999px;
       padding: 12px 22px;
@@ -103,6 +215,8 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* 하단 버튼 & 아코디언 */
     .btn-full {
       display: flex;
       align-items: center;
@@ -189,41 +303,71 @@
 </head>
 <body>
   <div class="wrap">
-    <section class="profile-card">
-      <!-- 명함 사진 위 LIVE 실거래가 요약 배너 -->
-      <div class="live-banner" id="liveBanner">
-        <div class="live-top">
-          <span class="live-badge">● LIVE</span>
-          <span class="live-date" id="liveDate">기준일 불러오는 중...</span>
-        </div>
-        <div class="live-main">
-          <span class="live-arrow">▲</span>
-          <span class="live-count" id="liveCount">-건</span>
-          <span class="live-sub" id="liveSub">최근 7일 거래 집계 중</span>
-        </div>
-        <div class="live-bottom">
-          <span class="live-tag">최고가</span>
-          <span id="liveTopDeal">실거래가 데이터를 불러오는 중입니다...</span>
-        </div>
-      </div>
+    <!-- 3D 플립 명함 영역 -->
+    <div class="flip-scene">
+      <div class="flip-card" id="flipCard">
+        <!-- 앞면: 명함 -->
+        <section class="flip-face flip-front">
+          <div class="live-banner" onclick="flipCard()">
+            <div class="live-top">
+              <span class="live-badge">● LIVE</span>
+              <span class="live-date" id="liveDate">기준일 불러오는 중...</span>
+            </div>
+            <div class="live-main">
+              <span class="live-arrow">▲</span>
+              <span class="live-count" id="liveCount">-건</span>
+              <span class="live-sub" id="liveSub">최근 7일 거래 집계 중</span>
+            </div>
+            <div class="live-bottom">
+              <span class="live-tag">최고가</span>
+              <span id="liveTopDeal">실거래가 데이터를 불러오는 중입니다...</span>
+            </div>
+          </div>
 
-      <div class="card-banner">
-        <img src="card-img.jpg" alt="지웰센트럴부동산 박은경 실장 명함" onerror="this.parentElement.style.display='none'" />
-      </div>
-      <div class="office">지웰센트럴부동산 공인중개사사무소</div>
-      <h1 class="name">박은경</h1>
-      <div class="contact-lines">
-        휴대폰 <b>010-9615-2610</b><br />
-        사무실 <b>043-272-8946</b>
-      </div>
-      <div class="addr">
-        충북 청주시 흥덕구 송화로 229 테크노지웰푸르지오 상가동 106호<br />
-        등록번호 43113-2025-00094 | 대표 김현주<br />
-        실거래가: 국토교통부 공개자료 | 뉴스: 구글 뉴스 RSS
-      </div>
-      <button type="button" class="pill-btn" onclick="openAndScroll('trade-acc')">↻ 눌러서 오늘의 실거래가 보기</button>
-    </section>
+          <div class="card-banner">
+            <img src="card-img.jpg" alt="지웰센트럴부동산 박은경 실장 명함" onerror="this.parentElement.style.display='none'" />
+          </div>
+          <div class="office">지웰센트럴부동산 공인중개사사무소</div>
+          <h1 class="name">박은경</h1>
+          <div class="contact-lines">
+            휴대폰 <b>010-9615-2610</b><br />
+            사무실 <b>043-272-8946</b>
+          </div>
+          <div class="addr">
+            충북 청주시 흥덕구 송화로 229 테크노지웰푸르지오 상가동 106호<br />
+            등록번호 43113-2025-00094 | 대표 김현주<br />
+            실거래가: 국토교통부 공개자료 | 뉴스: 구글 뉴스 RSS
+          </div>
+          <button type="button" class="pill-btn" onclick="flipCard()">↻ 눌러서 오늘의 시세 보기</button>
+        </section>
 
+        <!-- 뒷면: 오늘의 청주 흥덕·오송 -->
+        <section class="flip-face flip-back">
+          <div>
+            <div class="back-header">
+              <h2 class="back-title">오늘의 청주 흥덕·오송</h2>
+              <span class="back-date" id="backDate">불러오는 중...</span>
+            </div>
+
+            <div class="back-sec-label">최근 최고가</div>
+            <div id="backTopTrades">
+              <div class="dark-trade-card">
+                <div class="dark-meta">실거래가 불러오는 중...</div>
+              </div>
+            </div>
+
+            <div class="back-sec-label">오늘의 부동산 뉴스</div>
+            <div id="backTopNews">
+              <div class="dark-meta">뉴스 불러오는 중...</div>
+            </div>
+          </div>
+
+          <button type="button" class="back-btn" onclick="flipCard()">↻ 명함 앞면 보기</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- 하단 상담 버튼 -->
     <a class="btn-full btn-call" href="tel:010-9615-2610">📞 전화 상담하기</a>
     <a class="btn-full btn-kakao" href="https://open.kakao.com/o/scXPwp2i" target="_blank" rel="noopener">💬 카카오톡 상담하기</a>
     <a class="btn-full btn-sms" href="sms:010-9615-2610">✉️ 문자 보내기</a>
@@ -234,6 +378,7 @@
       <button type="button" class="mini-btn" onclick="shareCard()">🔗 명함 보내기</button>
     </div>
 
+    <!-- 전체 목록 아코디언 -->
     <section class="accordion" id="trade-acc">
       <button type="button" class="acc-head" onclick="toggleAcc('trade-acc')">
         <div>
@@ -262,14 +407,12 @@
   </div>
 
   <script>
-    function toggleAcc(id) {
-      document.getElementById(id).classList.toggle("open");
+    function flipCard() {
+      document.getElementById("flipCard").classList.toggle("is-flipped");
     }
 
-    function openAndScroll(id) {
-      const el = document.getElementById(id);
-      el.classList.add("open");
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    function toggleAcc(id) {
+      document.getElementById(id).classList.toggle("open");
     }
 
     function formatPrice(raw) {
@@ -281,6 +424,12 @@
       if (eok > 0 && man > 0) return `${eok}억 ${man.toLocaleString()}만`;
       if (eok > 0) return `${eok}억`;
       return `${man.toLocaleString()}만`;
+    }
+
+    function toPyeong(area) {
+      const m2 = parseFloat(area);
+      if (isNaN(m2)) return "";
+      return `${Math.floor(m2)}㎡(${Math.round(m2 / 3.3058)}평)`;
     }
 
     function downloadVcf() {
@@ -316,55 +465,79 @@
       try {
         const res = await fetch("data.json?v=" + Date.now());
         const data = await res.json();
-        const items = data.items || [];
-        sub.textContent = `최근 거래 ${items.length}건 · ${data.updated_at || ""} 갱신`;
+        const allItems = data.items || [];
 
-        if (!items.length) {
-          box.innerHTML = '<div class="empty">아직 수집된 실거래가 내역이 0건입니다.<br/>GitHub Secrets의 MOLIT_API_KEY(Decoding 인증키) 또는<br/>data.json 파일 내용을 확인해 주세요.</div>';
-          document.getElementById("liveDate").textContent = "청주 흥덕구";
+        // 송절동·가경동·문암동·복대동·강서동·오송읍 우선 필터링
+        const targetDongs = ["송절", "가경", "문암", "복대", "강서", "오송"];
+        const focusItems = allItems.filter(it =>
+          targetDongs.some(d => (it.dong || "").includes(d))
+        );
+        const isFocus = focusItems.length > 0;
+        const targetItems = isFocus ? focusItems : allItems;
+        const areaLabel = isFocus ? "송절·가경·복대·강서·오송" : "청주 흥덕구";
+
+        sub.textContent = `${areaLabel} 최근 거래 ${targetItems.length}건 · ${data.updated_at || ""} 갱신`;
+
+        if (!targetItems.length) {
+          box.innerHTML = '<div class="empty">아직 수집된 실거래가 내역이 0건입니다.</div>';
           document.getElementById("liveCount").textContent = "0건";
-          document.getElementById("liveSub").textContent = "최근 거래 내역 없음";
-          document.getElementById("liveTopDeal").textContent = "데이터 업데이트 대기 중입니다.";
+          document.getElementById("backTopTrades").innerHTML = '<div class="dark-meta">거래 내역 없음</div>';
           return;
         }
 
-        // LIVE 배너 데이터 채우기
+        // 기준일 & 최근 7일 건수 (6개 지역 기준)
         const [datePart] = (data.updated_at || "").split(" ");
         if (datePart && datePart.includes("-")) {
           const [y, m, d] = datePart.split("-").map(Number);
           const baseDate = new Date(y, m - 1, d);
-          document.getElementById("liveDate").textContent = `${m}월 ${d}일 기준 · 청주 흥덕구`;
+          document.getElementById("liveDate").textContent = `${m}월 ${d}일 기준 · ${areaLabel}`;
+          document.getElementById("backDate").textContent = `${m}월 ${d}일 갱신`;
 
           const weekAgo = new Date(baseDate);
           weekAgo.setDate(baseDate.getDate() - 7);
-          const recent7 = items.filter(it => {
+          const recent7 = targetItems.filter(it => {
             if (!it.date) return false;
             const [iy, im, id] = it.date.split(".").map(Number);
             return new Date(iy, im - 1, id) >= weekAgo;
           });
           document.getElementById("liveCount").textContent = `${recent7.length}건`;
-          document.getElementById("liveSub").textContent = `최근 7일 거래 · 전체 ${data.count || items.length}건`;
-        } else {
-          document.getElementById("liveDate").textContent = "청주 흥덕구";
-          document.getElementById("liveCount").textContent = `${items.length}건`;
-          document.getElementById("liveSub").textContent = "최근 수집 거래";
+          document.getElementById("liveSub").textContent = `7일 거래 · 전체 ${targetItems.length}건`;
         }
 
-        // 최고가 거래 찾기
-        let top = items[0];
-        let maxPrice = 0;
-        items.forEach(it => {
-          const p = parseInt(String(it.price).replace(/[^0-9]/g, ""), 10) || 0;
-          if (p > maxPrice) {
-            maxPrice = p;
-            top = it;
-          }
+        // 가격 높은 순 정렬 (6개 지역 최고가 상위 3건)
+        const sortedByPrice = [...targetItems].sort((a, b) => {
+          const pa = parseInt(String(a.price).replace(/[^0-9]/g, ""), 10) || 0;
+          const pb = parseInt(String(b.price).replace(/[^0-9]/g, ""), 10) || 0;
+          return pb - pa;
         });
-        const areaInt = Math.floor(parseFloat(top.area) || 0);
-        document.getElementById("liveTopDeal").textContent = `${top.apt || ""} ${areaInt}㎡ ${formatPrice(maxPrice)}`;
 
-        // 아코디언 목록 채우기
-        box.innerHTML = items.slice(0, 20).map(it => `
+        const top1 = sortedByPrice[0];
+        document.getElementById("liveTopDeal").textContent =
+          `${top1.apt || ""} ${Math.floor(parseFloat(top1.area) || 0)}㎡ ${formatPrice(top1.price)}`;
+
+        // 뒷면 최근 최고가 3건 카드
+        document.getElementById("backTopTrades").innerHTML = sortedByPrice.slice(0, 3).map(it => {
+          const shortDate = (it.date || "").replace(/^\d{4}\./, "");
+          return `
+            <div class="dark-trade-card">
+              <div>
+                <div class="dark-apt">${it.apt || ""}</div>
+                <div class="dark-meta">${it.dong || ""} · ${toPyeong(it.area)} · ${it.floor || ""}층 · ${shortDate}</div>
+              </div>
+              <div>
+                <div class="dark-price">${formatPrice(it.price)}</div>
+                <div class="dark-diff">▲ 최고가</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // 아코디언 목록도 6개 지역 거래가 맨 위에 먼저 오도록 정렬
+        const displayItems = [
+          ...focusItems,
+          ...allItems.filter(it => !targetDongs.some(d => (it.dong || "").includes(d)))
+        ];
+        box.innerHTML = displayItems.slice(0, 20).map(it => `
           <div class="trade-item">
             <div>
               <div class="apt-name">${it.apt || ""}</div>
@@ -376,13 +549,13 @@
       } catch (e) {
         sub.textContent = "불러오기 실패";
         box.innerHTML = '<div class="empty">data.json을 불러오지 못했습니다.</div>';
-        document.getElementById("liveTopDeal").textContent = "실거래가 정보를 불러오지 못했습니다.";
       }
     }
 
     async function loadNews() {
       const sub = document.getElementById("news-sub");
       const box = document.getElementById("news-list");
+      const backNews = document.getElementById("backTopNews");
       try {
         const res = await fetch("news.json?v=" + Date.now());
         const data = await res.json();
@@ -390,8 +563,15 @@
         sub.textContent = `최신 소식 ${items.length}건 · ${data.updated_at || ""} 갱신`;
         if (!items.length) {
           box.innerHTML = '<div class="empty">수집된 뉴스가 없습니다.</div>';
+          backNews.innerHTML = '<div class="dark-meta">수집된 뉴스가 없습니다.</div>';
           return;
         }
+        backNews.innerHTML = items.slice(0, 3).map(it => `
+          <a class="dark-news-item" href="${it.link}" target="_blank" rel="noopener">
+            ${it.title}
+            <div class="dark-news-meta">청주 부동산 뉴스</div>
+          </a>
+        `).join("");
         box.innerHTML = items.slice(0, 10).map(it => `
           <a class="news-item" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
         `).join("");
